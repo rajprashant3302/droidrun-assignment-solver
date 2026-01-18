@@ -1,0 +1,5 @@
+droidrun<0.4
+llama-index
+google-generativeai
+python-dotenv
+colorama
