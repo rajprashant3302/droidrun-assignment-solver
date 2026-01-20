@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 from droidrun import DroidAgent
+# from droidrun.tools import AndroidToolset
 from llama_index.llms.google_genai import GoogleGenAI
 
 from agents.prompts import ASSIGNMENT_SUBMISSION_AGENT_GOAL
@@ -8,21 +9,20 @@ from config.agent_config import get_agent_config
 
 load_dotenv()
 
-
 async def run_assignment_agent() -> bool:
-    """
-    Runs the autonomous WhatsApp assignment submission agent.
-    """
     try:
         llm = GoogleGenAI(
             api_key=os.environ["GEMINI_API_KEY"],
             model="gemini-1.5-pro",
         )
 
+        # tools = AndroidToolset()
+
         agent = DroidAgent(
             goal=ASSIGNMENT_SUBMISSION_AGENT_GOAL(),
-            config=get_agent_config(),
             llms=llm,
+            # tools=tools,
+            **get_agent_config()
         )
 
         result = await agent.run()
